@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens (shadcn/ui convention).
+ * Dark is the default identity: deep navy, electric blue, purple.
+ * Light theme mirrors the same hues on a soft periwinkle background.
+ */
+:root {
+  --background: #edf1fb;
+  --foreground: #0b1226;
+  --card: #ffffff;
+  --card-foreground: #0b1226;
+  --popover: #ffffff;
+  --popover-foreground: #0b1226;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #e2e8f8;
+  --secondary-foreground: #1e2a4a;
+  --muted: #e2e8f8;
+  --muted-foreground: #5b6b8c;
+  --accent: #7c3aed;
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: rgb(30 41 82 / 0.14);
+  --input: rgb(30 41 82 / 0.2);
+  --ring: #2563eb;
+  --player-x: #0284c7;
+  --player-o: #c026d3;
+  --radius: 0.9rem;
+}
+
+.dark {
+  --background: #050914;
+  --foreground: #e7edff;
+  --card: #0b1226;
+  --card-foreground: #e7edff;
+  --popover: #0d152e;
+  --popover-foreground: #e7edff;
+  --primary: #2f7bff;
+  --primary-foreground: #ffffff;
+  --secondary: #16213f;
+  --secondary-foreground: #dbe6ff;
+  --muted: #111b36;
+  --muted-foreground: #8fa3cc;
+  --accent: #8b5cf6;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgb(148 163 255 / 0.16);
+  --input: rgb(148 163 255 / 0.24);
+  --ring: #2f7bff;
+  --player-x: #38bdf8;
+  --player-o: #e879f9;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-player-x: var(--player-x);
+  --color-player-o: var(--player-o);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 0.25rem);
+  --radius-sm: calc(var(--radius) - 0.5rem);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background: rgb(47 123 255 / 0.35);
+  }
+}
+
+/* Dialog enter animations (Radix data-state driven). */
+@keyframes ttt-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ttt-dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.ttt-overlay {
+  animation: ttt-fade-in 0.18s ease-out;
+}
+
+.ttt-dialog {
+  animation: ttt-dialog-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ttt-overlay,
+  .ttt-dialog {
+    animation: none;
+  }
+}
