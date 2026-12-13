@@ -1,5 +1,6 @@
 "use client";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Analytics } from "@vercel/analytics/next";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { Brain, Gauge, Globe, Loader2, Sprout } from "lucide-react";
@@ -516,6 +517,7 @@ export function TicTacToeApp() {
             </div>
 
             <SpeedInsights />
+            <Analytics />
 
             {/* <p className="text-center text-xs text-muted-foreground">
               {isOnline
